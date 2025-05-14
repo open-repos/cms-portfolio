@@ -1,0 +1,45 @@
+# Répertoires de build et cache
+node_modules/
+.tmp/
+.cache/
+dist/
+build/
+
+# Dépendances internes de Strapi
+/.astro/
+public/uploads/
+.strapi/
+
+# Déploiement et données sensibles
+.env
+.env.*     # pour éviter .env.production ou .env.local
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Git et gestion de version
+.git/
+.gitignore
+.gitattributes
+
+# Sauvegardes, exports, dumps
+data/
+backup/
+dump.sql
+*.tar.gz
+*.zip
+*.tar
+
+# Docker artefacts
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# IDE, OS, fichiers personnels
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
