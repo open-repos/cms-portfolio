@@ -29,15 +29,8 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: 22
-          source: |
-            config/
-            src/
-            public/
-            package.json
-            yarn.lock
-            docker-compose.prod.yml
+          source: .
           target: "/var/www/strapi-portfolio"
-          rm: true
 
       - name: Rebuild and restart Strapi on VM
         uses: appleboy/ssh-action@v1.0.0
@@ -47,6 +40,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: 22
           script: |
+            ls -al
             cd /var/www/strapi-portfolio
             docker compose -f docker-compose.prod.yml down
             docker compose -f docker-compose.prod.yml up -d --build
