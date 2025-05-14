@@ -1,0 +1,52 @@
+name: 🚀 Deploy Strapi to VM
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "config/**"
+      - "src/**"
+      - "public/uploads/**"
+      - "docker-compose.prod.yml"
+      - ".env"
+      - "Dockerfile"
+      - "package.json"
+      - "yarn.lock"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Copy files via SCP
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          source: |
+            config/
+            src/
+            public/
+            package.json
+            yarn.lock
+            docker-compose.prod.yml
+          target: "/var/www/strapi-portfolio"
+          rm: true
+
+      - name: Rebuild and restart Strapi on VM
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          script: |
+            cd /var/www/strapi-portfolio
+            docker compose -f docker-compose.prod.yml down
+            docker compose -f docker-compose.prod.yml up -d --build
