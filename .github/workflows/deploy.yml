@@ -9,10 +9,10 @@ on:
       - "src/**"
       - "public/uploads/**"
       - "docker-compose.prod.yml"
-      - ".env"
       - "Dockerfile"
       - "package.json"
-      - "yarn.lock"
+      - "yarn.lock"          
+      - ".yarnrc.yml"          
 
 jobs:
   deploy:
@@ -29,7 +29,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: 22
-          source: .
+          source: ".yarnrc.yml,config,src,public/uploads,docker-compose.prod.yml,Dockerfile,package.json,yarn.lock"
           target: "/var/www/strapi-portfolio"
 
       - name: Rebuild and restart Strapi on VM

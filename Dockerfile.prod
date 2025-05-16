@@ -22,7 +22,6 @@ RUN corepack enable && corepack prepare yarn@4.9.1 --activate
 WORKDIR /opt/app
 
 # Yarn configuration files
-COPY .yarn/ .yarn/
 COPY .yarnrc.yml ./
 COPY package.json yarn.lock ./
 COPY . .
