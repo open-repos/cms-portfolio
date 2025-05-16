@@ -38,6 +38,5 @@
   "strapi": {
     "uuid": "0e34724e-53a9-4a61-af65-b37f05334f7a",
     "installId": "e945c2cacfdf450bafdeaef01e28f20371992115c9ddeb7b2c5510a67f97c03d"
-  },
-  "packageManager": "yarn@4.9.1"
+  }
 }

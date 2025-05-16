@@ -10,11 +10,11 @@ RUN corepack enable && corepack prepare yarn@4.9.1 --activate
 
 WORKDIR /opt/app
 
-COPY .yarn/ .yarn/
 COPY .yarnrc.yml ./
 COPY package.json yarn.lock ./
 COPY . .
 
+RUN yarn config set nodeLinker node-modules
 RUN yarn install
 
 RUN chown -R node:node /opt/app
