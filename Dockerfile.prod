@@ -28,7 +28,7 @@ COPY . .
 
 # Ensure node-modules linker
 RUN yarn config set nodeLinker node-modules
-RUN yarn install --production
+RUN yarn install --immutable
 
 # Build Strapi admin panel
 RUN yarn build

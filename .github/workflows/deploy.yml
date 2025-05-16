@@ -4,16 +4,6 @@ on:
   push:
     branches:
       - master
-    paths:
-      - "config/**"
-      - "src/**"
-      - "public/uploads/**"
-      - "docker-compose.prod.yml"
-      - "Dockerfile"
-      - "package.json"
-      - "yarn.lock"          
-      - ".yarnrc.yml"          
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -29,7 +19,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: 22
-          source: ".yarnrc.yml,config,src,public/uploads,docker-compose.prod.yml,Dockerfile,package.json,yarn.lock"
+          source: ".yarnrc.yml,config,src,public/uploads,docker-compose.prod.yml,Dockerfile.prod,package.json,yarn.lock"
           target: "/var/www/strapi-portfolio"
 
       - name: Rebuild and restart Strapi on VM
