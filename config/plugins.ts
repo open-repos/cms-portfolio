@@ -16,4 +16,7 @@ export default ({ env }) => ({
       },
     },
   },
+   github: {
+    repo: env('GITHUB_REPO', 'acapai/portfolio-website-astro'),
+  },
 });

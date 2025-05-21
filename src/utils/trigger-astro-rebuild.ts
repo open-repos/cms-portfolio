@@ -1,16 +1,8 @@
 import axios, { AxiosError } from 'axios';
 
-// Type de base Strapi injecté automatiquement par le runtime
-type StrapiInstance = {
-  log: {
-    info: (msg: string) => void;
-    error: (msg: string) => void;
-    warn: (msg: string) => void;
-  };
-};
-
-export const triggerAstroRebuild = async (strapi: StrapiInstance): Promise<void> => {
+export const triggerAstroRebuild = async (strapi): Promise<void> => {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
+  const repo = strapi.config.get('github.repo');
 
   if (!token) {
     strapi.log.warn('⚠️ GITHUB_DISPATCH_TOKEN non défini dans le .env');
@@ -19,7 +11,7 @@ export const triggerAstroRebuild = async (strapi: StrapiInstance): Promise<void>
 
   try {
     await axios.post(
-      'https://api.github.com/repos/acapai/portfolio-website-astro/dispatches',
+      `https://api.github.com/repos/${repo}/dispatches`,
       {
         event_type: 'strapi-content-update',
       },

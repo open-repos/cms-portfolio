@@ -61,6 +61,11 @@
       "type": "uid",
       "required": true,
       "targetField": "title"
+    },
+    "global_slug": {
+      "type": "uid",
+      "required": false,
+      "targetField": "title"
     }
   }
 }

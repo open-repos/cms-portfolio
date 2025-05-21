@@ -43,3 +43,6 @@ docker-compose*.yml
 *.swp
 .DS_Store
 Thumbs.db
+
+
+**/dist

@@ -1,6 +1,7 @@
 import { triggerAstroRebuild } from '../../../../utils/trigger-astro-rebuild';
-declare const strapi: any;
+import { Core } from '@strapi/strapi';
 
+declare const strapi: Core.Strapi;
 export default {
   async afterUpdate(event) {
     if (event.result.publishedAt) {

@@ -14,7 +14,11 @@
     "noImplicitThis": true,
     "outDir": "dist",
     "rootDir": ".",
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": "./src",
+    "paths": {
+      "@utils/*": ["utils/*"]
+    }
   },
   "include": [
     // Include root files
@@ -40,5 +44,5 @@
     "**/*.test.*",
     // Do not include plugins in the server compilation
     "src/plugins/**"
-  ]
+  ],
 }
