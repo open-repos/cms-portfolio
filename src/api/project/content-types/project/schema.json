@@ -66,6 +66,12 @@
       "type": "uid",
       "required": false,
       "targetField": "title"
+    },
+    "technologies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::technology.technology",
+      "inversedBy": "projects"
     }
   }
 }
