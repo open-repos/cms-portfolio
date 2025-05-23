@@ -9,19 +9,19 @@ export const triggerAstroRebuild = async (strapi): Promise<void> => {
     return;
   }
 
+  const url = `https://api.github.com/repos/${repo}/dispatches`;
+  const payload = { event_type: 'strapi-content-update' };
+  const headers = {
+    Authorization: `token ${token}`,
+    // Pour les repository dispatch, GitHub recommande :
+    // Accept: 'application/vnd.github.everest-preview+json'
+    Accept: 'application/vnd.github+json',
+  };
+
+  strapi.log.debug(`🔍 GitHub Dispatch URL : ${url}`);
+  
   try {
-    await axios.post(
-      `https://api.github.com/repos/${repo}/dispatches`,
-      {
-        event_type: 'strapi-content-update',
-      },
-      {
-        headers: {
-          Authorization: `token ${token}`,
-          Accept: 'application/vnd.github+json',
-        },
-      }
-    );
+    await axios.post(url, payload, { headers });
 
     strapi.log.info('✅ Astro rebuild déclenché avec succès');
   } catch (err: unknown) {
