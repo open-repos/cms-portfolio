@@ -29,6 +29,15 @@
       "relation": "manyToMany",
       "target": "api::project.project",
       "mappedBy": "technologies"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
     }
   }
 }
