@@ -2,7 +2,7 @@ import axios, { AxiosError } from 'axios';
 
 export const triggerAstroRebuild = async (strapi): Promise<void> => {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
-  const repo = strapi.config.get('github.repo');
+  const repo = process.env.GITHUB_REPO;
 
   if (!token) {
     strapi.log.warn('⚠️ GITHUB_DISPATCH_TOKEN non défini dans le .env');
@@ -17,9 +17,6 @@ export const triggerAstroRebuild = async (strapi): Promise<void> => {
     // Accept: 'application/vnd.github.everest-preview+json'
     Accept: 'application/vnd.github+json',
   };
-
-  strapi.log.debug(`🔍 GitHub Dispatch URL : ${url}`);
-  
   try {
     await axios.post(url, payload, { headers });
 
