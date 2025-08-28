@@ -38,6 +38,12 @@
         "images",
         "files"
       ]
+    },
+    "professional_experiences": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::professional-experience.professional-experience",
+      "mappedBy": "technologies"
     }
   }
 }
