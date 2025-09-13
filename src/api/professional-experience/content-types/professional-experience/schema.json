@@ -71,6 +71,15 @@
           "localized": true
         }
       }
+    },
+    "resume": {
+      "type": "richtext",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     }
   }
 }
