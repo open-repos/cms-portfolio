@@ -21,19 +21,23 @@ RUN corepack enable && corepack prepare yarn@4.9.1 --activate
 
 WORKDIR /opt/app
 
-# Yarn configuration files
-COPY .yarnrc.yml ./
-COPY package.json yarn.lock ./
+# Préparer le répertoire et l'utilisateur
+RUN chown node:node /opt/app
+
+# Yarn configuration files (avec ownership direct)
+COPY --chown=node:node .yarnrc.yml ./
+COPY --chown=node:node package.json yarn.lock ./
 
 # 📦 Yarn node-modules mode (le plus compatible)
 RUN yarn config set nodeLinker node-modules
 
-COPY . .
-
+# Installer d'abord (meilleur cache Docker)
+USER node
 RUN yarn install --immutable
-RUN yarn cache clean
-# Build Strapi admin panel
-RUN yarn build
+
+# Puis copier le reste du projet et builder
+COPY --chown=node:node . .
+RUN yarn build && yarn cache clean
 
 
 # ──────────────── STAGE 2: RUNTIME ────────────────
@@ -47,13 +51,11 @@ ENV NODE_ENV=${NODE_ENV}
 
 WORKDIR /opt/app
 
-# Copy built app and node_modules from builder
-COPY --from=build /opt/app ./
+# Copy built app and node_modules from builder with correct ownership
+COPY --chown=node:node --from=build /opt/app ./
 
 ENV PATH=/opt/app/node_modules/.bin:$PATH
 
-# Fix permissions
-RUN chown -R node:node /opt/app
 USER node
 
 EXPOSE 1337

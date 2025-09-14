@@ -13,22 +13,24 @@ ENV NODE_ENV=${NODE_ENV}
 
 WORKDIR /opt/app
 
-# 📄 Copie des fichiers essentiels
-COPY .yarnrc.yml ./
-COPY package.json yarn.lock ./
+# Rendre le dossier de travail inscriptible par l'utilisateur "node" (non récursif = rapide)
+RUN chown node:node /opt/app
+
+# 📄 Copie des fichiers essentiels (avec propriété directe pour éviter un chown -R coûteux)
+COPY --chown=node:node .yarnrc.yml ./
+COPY --chown=node:node package.json yarn.lock ./
 
 # 📦 Yarn node-modules mode (le plus compatible)
 RUN yarn config set nodeLinker node-modules
 
-# 📂 Copie du projet Strapi complet
-COPY . .
+# 📂 Copie du projet Strapi complet (en conservant la propriété)
+COPY --chown=node:node . .
+
+# Passer sur l'utilisateur non-root avant l'installation pour que node_modules appartienne à "node"
+USER node
 
 # 📥 Installer toutes les dépendances
 RUN yarn install
-
-# 🧼 Droits corrects pour le user node
-RUN chown -R node:node /opt/app
-USER node
 
 # 🏗️ Build du front admin
 RUN yarn build
