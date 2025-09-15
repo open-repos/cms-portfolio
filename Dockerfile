@@ -32,9 +32,6 @@ USER node
 # 📥 Installer toutes les dépendances
 RUN yarn install
 
-# 🏗️ Build du front admin
-RUN yarn build
-
 # 🚪 Expose Strapi port
 EXPOSE 1337
 
