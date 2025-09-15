@@ -58,11 +58,21 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::technology.technology",
-      "inversedBy": "professional_experiences"
+      "inversedBy": "professional_experiences",
+        "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
     "global_slug": {
       "type": "uid",
-      "targetField": "company_name"
+      "targetField": "company_name",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
     "position": {
       "type": "string",
