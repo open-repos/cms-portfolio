@@ -16,6 +16,7 @@ services:
       ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
       APP_KEYS: ${APP_KEYS}
       NODE_ENV: ${NODE_ENV}
+      STRAPI_LOG_LEVEL: debug
     volumes:
       - ./config:/opt/app/config
       - ./src:/opt/app/src
