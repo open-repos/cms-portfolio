@@ -3269,6 +3269,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@strapi/plugin-color-picker@npm:5.23.4":
+  version: 5.23.4
+  resolution: "@strapi/plugin-color-picker@npm:5.23.4"
+  dependencies:
+    "@strapi/design-system": "npm:2.0.0-rc.29"
+    "@strapi/icons": "npm:2.0.0-rc.29"
+    react-colorful: "npm:5.6.1"
+    react-intl: "npm:6.6.2"
+  peerDependencies:
+    "@strapi/strapi": ^5.0.0
+    react: ^17.0.0 || ^18.0.0
+    react-dom: ^17.0.0 || ^18.0.0
+    react-router-dom: ^6.0.0
+    styled-components: ^6.0.0
+  checksum: 10c0/58c3e122d58ef6e7113e912c5416e2556c019d9d27a72f4be34295a77c6f4575ab44b1ce7f51a98f40c39d7cf01fa5ea77fb1d6f80ca601dc78152d5da10e07c
+  languageName: node
+  linkType: hard
+
 "@strapi/plugin-users-permissions@npm:5.23.4":
   version: 5.23.4
   resolution: "@strapi/plugin-users-permissions@npm:5.23.4"
@@ -3313,14 +3331,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/provider-upload-cloudinary@npm:^5.13.0":
-  version: 5.13.1
-  resolution: "@strapi/provider-upload-cloudinary@npm:5.13.1"
+"@strapi/provider-upload-cloudinary@npm:5.23.4":
+  version: 5.23.4
+  resolution: "@strapi/provider-upload-cloudinary@npm:5.23.4"
   dependencies:
-    "@strapi/utils": "npm:5.13.1"
+    "@strapi/utils": "npm:5.23.4"
     cloudinary: "npm:^1.41.0"
     into-stream: "npm:^5.1.0"
-  checksum: 10c0/c4cb6093b4472a0e5fd11ab620811ae71c6b6ac889af5d3e3e2f129e947d48beb57a60eb98e7539e0f19e7d72141500adfcc0ba8126db86ca61930c3c282040a
+  checksum: 10c0/c6cfe56b9a4f256d201172767706da506fc878fb9a082c8a9db283d3ee535f422325e4224a93acbc9ecbac1244b83a3d809379d3a286ba098e29e00eccf7fc90
   languageName: node
   linkType: hard
 
@@ -5579,8 +5597,9 @@ __metadata:
   resolution: "cms-admin-portfolio@workspace:."
   dependencies:
     "@strapi/plugin-cloud": "npm:5.23.4"
+    "@strapi/plugin-color-picker": "npm:5.23.4"
     "@strapi/plugin-users-permissions": "npm:5.23.4"
-    "@strapi/provider-upload-cloudinary": "npm:^5.13.0"
+    "@strapi/provider-upload-cloudinary": "npm:5.23.4"
     "@strapi/strapi": "npm:5.23.4"
     "@strapi/types": "npm:^5.13.0"
     "@types/koa": "npm:^2.15.0"
@@ -5588,10 +5607,10 @@ __metadata:
     "@types/react": "npm:^18"
     "@types/react-dom": "npm:^18"
     pg: "npm:8.8.0"
-    react: "npm:^18.0.0"
-    react-dom: "npm:^18.0.0"
-    react-router-dom: "npm:^6.0.0"
-    styled-components: "npm:^6.0.0"
+    react: "npm:18.3.1"
+    react-dom: "npm:18.3.1"
+    react-router-dom: "npm:6.30.1"
+    styled-components: "npm:6.1.18"
     typescript: "npm:^5"
   languageName: unknown
   linkType: soft
@@ -11434,6 +11453,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-colorful@npm:5.6.1":
+  version: 5.6.1
+  resolution: "react-colorful@npm:5.6.1"
+  peerDependencies:
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10c0/48eb73cf71e10841c2a61b6b06ab81da9fffa9876134c239bfdebcf348ce2a47e56b146338e35dfb03512c85966bfc9a53844fc56bc50154e71f8daee59ff6f0
+  languageName: node
+  linkType: hard
+
 "react-dnd-html5-backend@npm:16.0.1":
   version: 16.0.1
   resolution: "react-dnd-html5-backend@npm:16.0.1"
@@ -11468,7 +11497,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:^18.0.0":
+"react-dom@npm:18.3.1":
   version: 18.3.1
   resolution: "react-dom@npm:18.3.1"
   dependencies:
@@ -11664,7 +11693,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router-dom@npm:^6.0.0":
+"react-router-dom@npm:6.30.1":
   version: 6.30.1
   resolution: "react-router-dom@npm:6.30.1"
   dependencies:
@@ -11761,7 +11790,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:^18.0.0":
+"react@npm:18.3.1":
   version: 18.3.1
   resolution: "react@npm:18.3.1"
   dependencies:
@@ -13055,7 +13084,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"styled-components@npm:^6.0.0":
+"styled-components@npm:6.1.18":
   version: 6.1.18
   resolution: "styled-components@npm:6.1.18"
   dependencies:
