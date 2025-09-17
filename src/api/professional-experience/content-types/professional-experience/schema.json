@@ -58,12 +58,12 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::technology.technology",
-      "inversedBy": "professional_experiences",
-        "pluginOptions": {
+      "pluginOptions": {
         "i18n": {
           "localized": true
         }
-      }
+      },
+      "inversedBy": "professional_experiences"
     },
     "global_slug": {
       "type": "uid",

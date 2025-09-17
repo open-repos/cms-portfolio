@@ -1,5 +1,8 @@
-export default ({ env }) => ({
-  upload: {
+export default ({env}) => ({
+  'color-picker': {
+    enabled: true,
+  },
+    upload: {
     config: {
       provider: 'cloudinary',
       providerOptions: {
@@ -16,7 +19,5 @@ export default ({ env }) => ({
       },
     },
   },
-   github: {
-    repo: env('GITHUB_REPO', 'acapai/portfolio-website-astro'),
-  },
 });
+
