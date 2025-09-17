@@ -30,8 +30,9 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: 22
           timeout: 600s
+          script_stop: true
           script: |
-            ls -al
+            set -euo pipefail  
             cd /var/www/strapi-portfolio
             docker compose -f docker-compose.prod.yml down
             docker compose -f docker-compose.prod.yml build
