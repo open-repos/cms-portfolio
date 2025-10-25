@@ -1,0 +1,118 @@
+{
+  "collectionName": "components_notation_dreyfus_notations",
+  "info": {
+    "displayName": "Dreyfus Notation"
+  },
+  "options": {},
+  "attributes": {
+    "level": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    "rating": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "max": 5
+    },
+    "proficiency": {
+      "type": "integer",
+      "required": true,
+      "default": 0,
+      "min": 0,
+      "max": 100
+    },
+    "proficiency_L1": {
+      "type": "integer",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "level"
+            },
+            "L1"
+          ]
+        }
+      },
+      "default": 10,
+      "min": 0,
+      "max": 20
+    },
+    "proficiency_L2": {
+      "type": "integer",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "level"
+            },
+            "L2"
+          ]
+        }
+      },
+      "default": 30,
+      "min": 21,
+      "max": 40
+    },
+    "proficiency_L3": {
+      "type": "integer",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "level"
+            },
+            "L3"
+          ]
+        }
+      },
+      "default": 50,
+      "min": 41,
+      "max": 60
+    },
+    "proficiency_L4": {
+      "type": "integer",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "level"
+            },
+            "L4"
+          ]
+        }
+      },
+      "min": 61,
+      "max": 80
+    },
+    "proficiency_L5": {
+      "type": "integer",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "level"
+            },
+            "L5"
+          ]
+        }
+      },
+      "default": 90,
+      "min": 81,
+      "max": 100
+    },
+    "evidence": {
+      "type": "component",
+      "component": "notation.evidence",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

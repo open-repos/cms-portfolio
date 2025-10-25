@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_notation_notations",
+  "info": {
+    "displayName": "Notation"
+  },
+  "options": {},
+  "attributes": {
+    "Evidence": {
+      "type": "component",
+      "component": "notation.evidence",
+      "repeatable": false
+    },
+    "Dreyfus_Notation": {
+      "type": "component",
+      "component": "notation.dreyfus-notation",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}
