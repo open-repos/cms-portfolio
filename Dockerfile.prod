@@ -35,6 +35,7 @@ RUN yarn config set nodeLinker node-modules
 USER node
 RUN --mount=type=cache,target=/home/node/.yarn/berry,uid=1000,gid=1000 \
     --mount=type=cache,target=/opt/app/.yarn/cache,uid=1000,gid=1000 \
+    mkdir -p /home/node/.yarn/berry/cache /opt/app/.yarn/cache && \
     yarn install --immutable --check-cache
 USER root
 
