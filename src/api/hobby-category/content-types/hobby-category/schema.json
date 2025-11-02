@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "hobby_categories",
+  "info": {
+    "singularName": "hobby-category",
+    "pluralName": "hobby-categories",
+    "displayName": "Hobby Category"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "multiple": false,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "order": {
+      "type": "integer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "targetField": "name",
+      "required": true
+    },
+    "hobbies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::hobby.hobby",
+      "mappedBy": "hobby_category"
+    },
+    "color": {
+      "type": "customField",
+      "pluginOptions": { "i18n": { "localized": false } },
+      "customField": "plugin::color-picker.color"
+    }
+  }
+}
