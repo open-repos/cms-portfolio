@@ -1,28 +1,28 @@
+# syntax=docker/dockerfile:1.7
 # ──────────────── STAGE 1: BUILD ────────────────
 FROM node:18-alpine AS build
 
 # Install dependencies for Sharp & Strapi build
-RUN apk update && apk add --no-cache \
-  build-base \
-  gcc \
-  autoconf \
-  automake \
-  zlib-dev \
-  libpng-dev \
-  vips-dev \
-  git \
-  bash
+RUN --mount=type=cache,target=/var/cache/apk \
+  apk add --no-cache \
+    build-base \
+    gcc \
+    autoconf \
+    automake \
+    zlib-dev \
+    libpng-dev \
+    vips-dev \
+    git \
+    bash
 
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
 # Enable Yarn 4 via Corepack
-RUN corepack enable && corepack prepare yarn@4.9.1 --activate
+RUN corepack enable --install-directory /usr/local/bin && \
+    corepack prepare yarn@4.9.1 --activate
 
 WORKDIR /opt/app
-
-# Préparer le répertoire et l'utilisateur
-RUN chown node:node /opt/app
 
 # Yarn configuration files (avec ownership direct)
 COPY --chown=node:node .yarnrc.yml ./
@@ -33,18 +33,27 @@ RUN yarn config set nodeLinker node-modules
 
 # Installer d'abord (meilleur cache Docker)
 USER node
-RUN yarn install --immutable
+RUN --mount=type=cache,target=/home/node/.yarn/berry,uid=1000,gid=1000 \
+    --mount=type=cache,target=/opt/app/.yarn/cache,uid=1000,gid=1000 \
+    yarn install --immutable --check-cache
+USER root
 
 # Puis copier le reste du projet et builder
 COPY --chown=node:node . .
-RUN yarn build && yarn cache clean
+USER node
+RUN --mount=type=cache,target=/home/node/.yarn/berry,uid=1000,gid=1000 \
+    --mount=type=cache,target=/opt/app/.yarn/cache,uid=1000,gid=1000 \
+    yarn build
+USER root
 
 
 # ──────────────── STAGE 2: RUNTIME ────────────────
 FROM node:18-alpine
 
-RUN apk add --no-cache vips-dev
-RUN corepack enable && corepack prepare yarn@4.9.1 --activate
+RUN --mount=type=cache,target=/var/cache/apk \
+    apk add --no-cache vips-dev && \
+    corepack enable --install-directory /usr/local/bin && \
+    corepack prepare yarn@4.9.1 --activate
 
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
