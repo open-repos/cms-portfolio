@@ -23,6 +23,7 @@ RUN corepack enable --install-directory /usr/local/bin && \
     corepack prepare yarn@4.9.1 --activate
 
 WORKDIR /opt/app
+RUN chown -R node:node /opt/app
 
 # Yarn configuration files (avec ownership direct)
 COPY --chown=node:node .yarnrc.yml ./
