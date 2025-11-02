@@ -35,5 +35,8 @@ jobs:
             set -euo pipefail  
             cd /var/www/strapi-portfolio
             docker compose -f docker-compose.prod.yml down
-            docker compose -f docker-compose.prod.yml build
+            # Nettoie les caches/images laissés par les builds précédents
+            docker builder prune --force --filter "until=24h" || true
+            docker image prune --force --filter "dangling=true" || true
+            docker compose -f docker-compose.prod.yml build --pull --force-rm
             docker compose -f docker-compose.prod.yml up -d
