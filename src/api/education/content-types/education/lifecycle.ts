@@ -14,7 +14,7 @@ const handlers = createI18nLifecycleHandlers(
       copyIfMissing: ['start_date', 'end_date', 'location'],
 
       // UID/uniques à ne pas écraser s’ils sont fournis
-      uidCopyIfMissing: ['global_slug'],
+      uidCopyIfMissing: ['slug'],
 
     //   // relations many: fusionner les IDs demande + source
     //   mergeRelationsById: ['technologies'],

@@ -125,8 +125,8 @@ export default {
     }
 
     // UID : ne pas écraser si déjà présent (évite "déjà pris")
-    if (!data.global_slug && original.global_slug) {
-      data.global_slug = original.global_slug;
+    if (!data.slug && original.slug) {
+      data.slug = original.slug;
     }
 
     // Champs simples : ne pas écraser si déjà saisis

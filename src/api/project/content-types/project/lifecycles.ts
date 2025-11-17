@@ -34,9 +34,9 @@ export default {
           data.image = original.image.id;
         }
 
-        // ✅ Copier le global_slug
-        if (original.global_slug) {
-          data.global_slug = original.global_slug;
+        // ✅ Copier le slug
+        if (original.slug) {
+          data.slug = original.slug;
         }
 
         // ✅ Copier la date de publication

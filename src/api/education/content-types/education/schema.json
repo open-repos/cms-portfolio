@@ -67,14 +67,10 @@
       },
       "required": true
     },
-    "global_slug": {
+    "slug": {
       "type": "uid",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      },
-      "targetField": "title"
+      "targetField": "title",
+      "required": true
     }
   }
 }

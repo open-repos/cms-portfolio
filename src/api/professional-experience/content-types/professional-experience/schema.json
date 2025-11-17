@@ -65,14 +65,10 @@
       },
       "inversedBy": "professional_experiences"
     },
-    "global_slug": {
+    "slug": {
       "type": "uid",
       "targetField": "company_name",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
+      "required": true
     },
     "position": {
       "type": "string",
