@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:22-alpine
 
 # 🛠️ Dépendances système utiles pour Strapi + plugins natifs
 RUN apk update && apk add --no-cache \

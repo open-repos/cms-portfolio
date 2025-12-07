@@ -15,11 +15,11 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.23.4",
-    "@strapi/plugin-color-picker": "5.23.4",
-    "@strapi/plugin-users-permissions": "5.23.4",
-    "@strapi/provider-upload-cloudinary": "5.23.4",
-    "@strapi/strapi": "5.23.4",
+    "@strapi/plugin-cloud": "5.31.3",
+    "@strapi/plugin-color-picker": "5.31.3",
+    "@strapi/plugin-users-permissions": "5.31.3",
+    "@strapi/provider-upload-cloudinary": "5.31.3",
+    "@strapi/strapi": "5.31.3",
     "pg": "8.8.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -28,10 +28,12 @@
   },
   "devDependencies": {
     "@strapi/types": "^5.13.0",
+    "@strapi/upgrade": "5.31.3",
     "@types/koa": "^2.15.0",
     "@types/node": "^22.15.18",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "esbuild": "^0.27.1",
     "typescript": "^5"
   },
   "engines": {
