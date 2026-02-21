@@ -17,6 +17,7 @@ services:
       APP_KEYS: ${APP_KEYS}
       NODE_ENV: ${NODE_ENV}
       STRAPI_LOG_LEVEL: debug
+      STRAPI_ADMIN_VITE_HMR_PORT: ${STRAPI_ADMIN_VITE_HMR_PORT:-5174}
     volumes:
       - ./config:/opt/app/config
       - ./src:/opt/app/src
@@ -26,6 +27,7 @@ services:
       - ./public/uploads:/opt/app/public/uploads
     ports:
       - "1337:1337"
+      - "${STRAPI_ADMIN_VITE_HMR_PORT:-5174}:${STRAPI_ADMIN_VITE_HMR_PORT:-5174}"
     networks:
       - strapi
     depends_on:

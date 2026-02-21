@@ -1,6 +1,27 @@
 import axios, { AxiosError } from 'axios';
 
+function isTruthy(value: string | undefined): boolean {
+  if (!value) return false;
+  return ['1', 'true', 'yes', 'on'].includes(value.trim().toLowerCase());
+}
+
 export const triggerAstroRebuild = async (strapi): Promise<void> => {
+  if (process.env.SEED_IN_PROGRESS === 'true') {
+    strapi.log.info('⏭️ Astro rebuild ignore pendant le seed');
+    return;
+  }
+
+  const explicitFlag = process.env.ASTRO_REBUILD_ENABLED;
+  const enabled =
+    explicitFlag !== undefined
+      ? isTruthy(explicitFlag)
+      : process.env.NODE_ENV === 'production';
+
+  if (!enabled) {
+    strapi.log.info('⏭️ Astro rebuild desactive (ASTRO_REBUILD_ENABLED=false)');
+    return;
+  }
+
   const token = process.env.GITHUB_DISPATCH_TOKEN;
   const repo = process.env.GITHUB_REPO;
 
