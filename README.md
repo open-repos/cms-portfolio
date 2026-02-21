@@ -86,9 +86,11 @@ docker compose -f docker-compose.dev.yml logs -f strapi
 ### Lancer le seed au demarrage
 
 1. Mettre `SEED_ON_BOOT=true` dans `.env`.
-2. Redemarrer Strapi.
-3. Verifier les logs: `[seed] start` puis `[seed] done`.
-4. Repasser `SEED_ON_BOOT=false` apres execution.
+2. Optionnel: mettre `SEED_UPSERT=true` pour mettre a jour les entrees deja presentes (match sur `slug` + `locale`).
+3. Redemarrer Strapi.
+4. Verifier les logs: `[seed] start` puis `[seed] done`.
+5. Repasser `SEED_ON_BOOT=false` apres execution.
+6. Repasser `SEED_UPSERT=false` si active ponctuellement.
 
 ### Rebuild Astro (dev/prod)
 
@@ -215,11 +217,11 @@ Dans ce repo, la strategie recommandee est:
 ### Comportement actuel du seed de ce projet
 
 - Idempotent sur la creation: si un enregistrement existe deja (slug/locale), il n'est pas recree.
+- Mode upsert optionnel: si `SEED_UPSERT=true`, les enregistrements existants sont mis a jour.
 - Relations gerees via les `key` (ex: technologies rattachees aux skills, projets, experiences).
 - `notation-theme` est mis a jour s'il existe deja (single type).
-- Les autres types sont en mode create-if-missing (pas d'update de masse par defaut).
-
-Si tu veux un vrai mode "upsert" (mise a jour des champs quand l'entree existe), etends `src/seed/run-seed.ts` avec un `entityService.update(...)` pour les types concernes.
+- Les sections `hobbies`, `hobby-categories`, `educations`, `notationThemes` restent vides tant qu'elles ne sont pas renseignees dans `src/seed/seed-data.ts`.
+- Limite: la detection d'existant se fait sur `slug` + `locale` (ou `slug` seul pour non localise).
 
 ### Pourquoi `import`/`transfer` ne conviennent pas pour un merge
 
