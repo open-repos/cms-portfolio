@@ -713,7 +713,7 @@ export const seedData: SeedData = {
       slug: 'decathlon-rd',
       position: 'Ingenieur R&D Biomecanique',
       startDate: '2016-01-01',
-      endDate: '2018-12-31',
+      endDate: '2019-12-31',
       location: 'France',
       missions: 'Pilotage de projets R&D biomecanique multi-sports: protocoles experimentaux, analyses statistiques, visualisation et outillage interne.',
       resume:
@@ -1085,5 +1085,22 @@ export const seedData: SeedData = {
     },
   ],
 
-  notationThemes: [],
+  notationThemes: [
+    {
+      locale: 'fr',
+      colorL1: '#334155',
+      colorL2: '#A16207',
+      colorL3: '#166534',
+      colorL4: '#4338CA',
+      colorL5: '#B91C1C',
+    },
+    {
+      locale: 'en',
+      colorL1: '#334155',
+      colorL2: '#A16207',
+      colorL3: '#166534',
+      colorL4: '#4338CA',
+      colorL5: '#B91C1C',
+    },
+  ],
 };
