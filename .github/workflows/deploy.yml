@@ -7,7 +7,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # ↑ plafond global du job
+    timeout-minutes: 90  # plafond global du job
 
     steps:
       - name: Checkout
@@ -40,17 +40,41 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: 22
           timeout: 3600s         # ↑ passe à 60 min
+          command_timeout: 80m
           script_stop: true
           script: |
-            set -euo pipefail
+            set -uo pipefail
             cd /var/www/strapi-portfolio
             export DOCKER_BUILDKIT=1
 
-            # ⚠️ ne touche pas au cache builder (très utile pour sharp/swc)
-            # docker builder prune --force --filter "until=24h" || true
-            # docker image prune --force --filter "dangling=true" || true
+            docker compose -f docker-compose.prod.yml down --remove-orphans || true
 
-            docker compose -f docker-compose.prod.yml down
+            echo "== Disk usage before cleanup =="
+            df -h || true
+            docker system df || true
+
+            # Mesure de l'espace disque disponible (fallback robuste)
+            DOCKER_FREE_KB="$(df -Pk /var/lib/docker 2>/dev/null | awk 'NR==2{print $4+0; exit}' || true)"
+            if ! echo "${DOCKER_FREE_KB}" | grep -Eq '^[0-9]+$'; then
+              DOCKER_FREE_KB="$(df -Pk / 2>/dev/null | awk 'NR==2{print $4+0; exit}' || true)"
+            fi
+            if ! echo "${DOCKER_FREE_KB}" | grep -Eq '^[0-9]+$'; then
+              DOCKER_FREE_KB=0
+            fi
+
+            DOCKER_FREE_GB=$((DOCKER_FREE_KB / 1024 / 1024))
+            echo "Free space before build: ${DOCKER_FREE_GB} GB"
+
+            echo "Running Docker cleanup"
+            docker builder prune -af || true
+            docker image prune -af || true
+            docker container prune -f || true
+            docker network prune -f || true
+
+            echo "== Disk usage after cleanup =="
+            df -h || true
+            docker system df || true
+
             # build avec cache conservé + update des bases
-            docker compose -f docker-compose.prod.yml build --pull --force-rm
-            docker compose -f docker-compose.prod.yml up -d
+            docker compose -f docker-compose.prod.yml build --pull --force-rm || { echo "Build failed"; exit 1; }
+            docker compose -f docker-compose.prod.yml up -d || { echo "Compose up failed"; exit 1; }
