@@ -104,7 +104,7 @@ export default {
     if (data?.documentId) {
       const rows = await strapi.entityService.findMany('api::skill.skill', {
         filters: { documentId: data.documentId, locale: { $ne: locale } },
-        populate: [ 'skill_category', 'technologies' ],
+        populate: [ 'icon', 'skill_category', 'others_technologies' ],
         limit: 1,
       });
       original = rows?.[0] ?? null;
@@ -112,7 +112,7 @@ export default {
       const source = data.localizations.connect[0]?.id ?? data.localizations.connect[0];
       if (source) {
         original = await strapi.entityService.findOne('api::skill.skill', source, {
-          populate: [ 'skill_category', 'technologies' ],
+          populate: [ 'icon', 'skill_category', 'others_technologies' ],
         });
       }
     }
@@ -124,11 +124,11 @@ export default {
 
     if (VERBOSE) {
       try {
-        const techIds = Array.isArray(original.technologies)
-          ? original.technologies.map((t: any) => t?.id).filter((v: any) => typeof v === 'number')
+        const otherTechIds = Array.isArray(original.others_technologies)
+          ? original.others_technologies.map((t: any) => t?.id).filter((v: any) => typeof v === 'number')
           : [];
         const catId = original?.skill_category?.id ?? null;
-        strapi.log.info(`SKILL.beforeCreate original id=${original.id} loc=${original.locale ?? 'n/a'} cat=${catId} techs=${JSON.stringify(techIds)}`);
+        strapi.log.info(`SKILL.beforeCreate original id=${original.id} loc=${original.locale ?? 'n/a'} cat=${catId} others=${JSON.stringify(otherTechIds)}`);
       } catch (e) {
         strapi.log.warn(`SKILL.beforeCreate log original failed: ${(e as Error).message}`);
       }
@@ -141,15 +141,15 @@ export default {
       if (VERBOSE) strapi.log.info(`SKILL.beforeCreate -> set skill_category=${original.skill_category.id}`);
     }
 
-    // 2.2 Technologies (manyToMany) : fusionner ce qui est demandé + l’original
-    const srcTechIds = Array.isArray(original.technologies)
-      ? original.technologies.map((t: any) => t?.id).filter((v: any) => typeof v === 'number')
+    // 2.2 Other Technologies (manyToMany) : fusionner ce qui est demandé + l’original
+    const srcOtherTechIds = Array.isArray(original.others_technologies)
+      ? original.others_technologies.map((t: any) => t?.id).filter((v: any) => typeof v === 'number')
       : [];
-    const reqTechIds = relInputToIds((data as any).technologies);
-    const mergedTechIds = Array.from(new Set<number>([...srcTechIds, ...reqTechIds]));
-    if (mergedTechIds.length) {
-      (data as any).technologies = { set: mergedTechIds };
-      if (VERBOSE) strapi.log.info(`SKILL.beforeCreate -> technologies set=${JSON.stringify(mergedTechIds)}`);
+    const reqOtherTechIds = relInputToIds((data as any).others_technologies);
+    const mergedOtherTechIds = Array.from(new Set<number>([...srcOtherTechIds, ...reqOtherTechIds]));
+    if (mergedOtherTechIds.length) {
+      (data as any).others_technologies = { set: mergedOtherTechIds };
+      if (VERBOSE) strapi.log.info(`SKILL.beforeCreate -> others_technologies set=${JSON.stringify(mergedOtherTechIds)}`);
     }
 
     // 3) Copier toutes les propriétés **non localisées** si elles ne sont pas fournies

@@ -29,17 +29,25 @@
       "targetField": "name",
       "required": true
     },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
     "skill_category": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::skill-category.skill-category",
       "inversedBy": "skills"
     },
-    "technologies": {
+    "others_technologies": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::technology.technology",
-      "inversedBy": "skills"
+      "target": "api::technology.technology"
     },
     "dreyfus_notation": {
       "type": "component",

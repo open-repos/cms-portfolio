@@ -349,9 +349,20 @@ async function seedSkills(strapi: Core.Strapi, data: SkillSeed[], ctx: Ctx) {
       ? ctx.skillCategoriesByKey.get(item.skillCategoryKey)?.id
       : undefined;
 
-    const technologyIds = (item.technologyKeys ?? [])
+    const legacyTechnologyIds = (item.technologyKeys ?? [])
       .map((k) => ctx.technologiesByKey.get(k)?.id)
       .filter((id): id is number => typeof id === 'number');
+
+    const explicitOthersTechnologyIds = (item.othersTechnologyKeys ?? [])
+      .map((k) => ctx.technologiesByKey.get(k)?.id)
+      .filter((id): id is number => typeof id === 'number');
+    const othersTechnologyIds = Array.from(
+      new Set<number>(
+        explicitOthersTechnologyIds.length
+          ? explicitOthersTechnologyIds
+          : legacyTechnologyIds
+      )
+    );
 
     const payload = withLocale(
       {
@@ -360,7 +371,7 @@ async function seedSkills(strapi: Core.Strapi, data: SkillSeed[], ctx: Ctx) {
         ...(documentId ? { documentId } : {}),
         ...(item.since ? { since: item.since } : {}),
         ...(skillCategoryId ? { skill_category: skillCategoryId } : {}),
-        ...(technologyIds.length ? { technologies: { set: technologyIds } } : {}),
+        ...(othersTechnologyIds.length ? { others_technologies: { set: othersTechnologyIds } } : {}),
         ...(item.dreyfusNotation
           ? {
               dreyfus_notation: {

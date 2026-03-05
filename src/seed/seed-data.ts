@@ -35,6 +35,8 @@ export type SkillSeed = LocalizedItem & {
   slug?: string;
   since?: string;
   skillCategoryKey?: string;
+  othersTechnologyKeys?: string[];
+  // Legacy support: if present, all items are mapped to others_technologies.
   technologyKeys?: string[];
   dreyfusNotation?: {
     level: 'L1' | 'L2' | 'L3' | 'L4' | 'L5';
